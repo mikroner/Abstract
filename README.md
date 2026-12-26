@@ -7,14 +7,34 @@ color schemes and a dedicated settings editor.
 
 **Development preview · version 0.5.0, packaging release 19**
 
-<table>
-  <tr>
-    <td align="center"><img src="assets/look-and-feel/org.abstract.dark/contents/previews/preview.png" alt="Abstract Dark palette preview" width="480"><br>Abstract Dark</td>
-    <td align="center"><img src="assets/look-and-feel/org.abstract.light/contents/previews/preview.png" alt="Abstract Light palette preview" width="480"><br>Abstract Light</td>
-  </tr>
-</table>
+## Screenshots
 
-*Illustrative palette previews, not live desktop screenshots.*
+### Global Themes
+![Abstract Settings](docs/screenshots/global_themes.png)
+
+### Abstract Plasma Dark Theme
+![Abstract Settings](docs/screenshots/plasma_dark_theme.png)
+
+### Discover
+![Discover](docs/screenshots/discover.png)
+
+### System Monitor
+![System Monitor](docs/screenshots/system_monitor.png)
+
+### System Settings
+![System Settings](docs/screenshots/settings.png)
+
+### System Settings Abstract Application Style
+![System Settings](docs/screenshots/settings_application_style.png)
+
+### Konsole
+![Abstract Settings](docs/screenshots/konsole.png)
+
+
+### Abstract Settings
+![Abstract Settings](docs/screenshots/configure_abstract.png)
+
+*Live desktop screenshots.*
 
 ## Features
 
