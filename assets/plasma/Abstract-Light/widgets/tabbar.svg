@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="212" viewBox="0 0 160 212">
+<g id="north-active-tab-topleft"><path d="M 8,14 Q 8,8 14,8 L 14,14 Z" fill="#262626" fill-opacity="0.12"/></g>
+<g id="north-active-tab-top"><rect x="14" y="8" width="54" height="6" fill="#262626" fill-opacity="0.12"/></g>
+<g id="north-active-tab-topright"><path d="M 68,8 Q 74,8 74,14 L 68,14 Z" fill="#262626" fill-opacity="0.12"/></g>
+<g id="north-active-tab-left"><rect x="8" y="14" width="6" height="22" fill="#262626" fill-opacity="0.12"/></g>
+<g id="north-active-tab-center"><rect x="14" y="14" width="54" height="22" fill="#262626" fill-opacity="0.12"/></g>
+<g id="north-active-tab-right"><rect x="68" y="14" width="6" height="22" fill="#262626" fill-opacity="0.12"/></g>
+<g id="north-active-tab-bottomleft"><path d="M 8,36 L 14,36 L 14,42 Q 8,42 8,36 Z" fill="#262626" fill-opacity="0.12"/></g>
+<g id="north-active-tab-bottom"><rect x="14" y="36" width="54" height="6" fill="#262626" fill-opacity="0.12"/></g>
+<g id="north-active-tab-bottomright"><path d="M 68,36 L 74,36 Q 74,42 68,42 Z" fill="#262626" fill-opacity="0.12"/></g>
+<rect id="north-active-tab-hint-top-margin" x="90" y="8" width="5" height="5" fill="#ff00ff"/>
+<rect id="north-active-tab-hint-right-margin" x="102" y="8" width="5" height="5" fill="#ff00ff"/>
+<rect id="north-active-tab-hint-bottom-margin" x="114" y="8" width="5" height="5" fill="#ff00ff"/>
+<rect id="north-active-tab-hint-left-margin" x="126" y="8" width="5" height="5" fill="#ff00ff"/>
+<g id="east-active-tab-topleft"><path d="M 8,64 Q 8,58 14,58 L 14,64 Z" fill="#262626" fill-opacity="0.12"/></g>
+<g id="east-active-tab-top"><rect x="14" y="58" width="54" height="6" fill="#262626" fill-opacity="0.12"/></g>
+<g id="east-active-tab-topright"><path d="M 68,58 Q 74,58 74,64 L 68,64 Z" fill="#262626" fill-opacity="0.12"/></g>
+<g id="east-active-tab-left"><rect x="8" y="64" width="6" height="22" fill="#262626" fill-opacity="0.12"/></g>
+<g id="east-active-tab-center"><rect x="14" y="64" width="54" height="22" fill="#262626" fill-opacity="0.12"/></g>
+<g id="east-active-tab-right"><rect x="68" y="64" width="6" height="22" fill="#262626" fill-opacity="0.12"/></g>
+<g id="east-active-tab-bottomleft"><path d="M 8,86 L 14,86 L 14,92 Q 8,92 8,86 Z" fill="#262626" fill-opacity="0.12"/></g>
+<g id="east-active-tab-bottom"><rect x="14" y="86" width="54" height="6" fill="#262626" fill-opacity="0.12"/></g>
+<g id="east-active-tab-bottomright"><path d="M 68,86 L 74,86 Q 74,92 68,92 Z" fill="#262626" fill-opacity="0.12"/></g>
+<rect id="east-active-tab-hint-top-margin" x="90" y="58" width="5" height="5" fill="#ff00ff"/>
+<rect id="east-active-tab-hint-right-margin" x="102" y="58" width="5" height="5" fill="#ff00ff"/>
+<rect id="east-active-tab-hint-bottom-margin" x="114" y="58" width="5" height="5" fill="#ff00ff"/>
+<rect id="east-active-tab-hint-left-margin" x="126" y="58" width="5" height="5" fill="#ff00ff"/>
+<g id="south-active-tab-topleft"><path d="M 8,114 Q 8,108 14,108 L 14,114 Z" fill="#262626" fill-opacity="0.12"/></g>
+<g id="south-active-tab-top"><rect x="14" y="108" width="54" height="6" fill="#262626" fill-opacity="0.12"/></g>
+<g id="south-active-tab-topright"><path d="M 68,108 Q 74,108 74,114 L 68,114 Z" fill="#262626" fill-opacity="0.12"/></g>
+<g id="south-active-tab-left"><rect x="8" y="114" width="6" height="22" fill="#262626" fill-opacity="0.12"/></g>
+<g id="south-active-tab-center"><rect x="14" y="114" width="54" height="22" fill="#262626" fill-opacity="0.12"/></g>
+<g id="south-active-tab-right"><rect x="68" y="114" width="6" height="22" fill="#262626" fill-opacity="0.12"/></g>
+<g id="south-active-tab-bottomleft"><path d="M 8,136 L 14,136 L 14,142 Q 8,142 8,136 Z" fill="#262626" fill-opacity="0.12"/></g>
+<g id="south-active-tab-bottom"><rect x="14" y="136" width="54" height="6" fill="#262626" fill-opacity="0.12"/></g>
+<g id="south-active-tab-bottomright"><path d="M 68,136 L 74,136 Q 74,142 68,142 Z" fill="#262626" fill-opacity="0.12"/></g>
+<rect id="south-active-tab-hint-top-margin" x="90" y="108" width="5" height="5" fill="#ff00ff"/>
+<rect id="south-active-tab-hint-right-margin" x="102" y="108" width="5" height="5" fill="#ff00ff"/>
+<rect id="south-active-tab-hint-bottom-margin" x="114" y="108" width="5" height="5" fill="#ff00ff"/>
+<rect id="south-active-tab-hint-left-margin" x="126" y="108" width="5" height="5" fill="#ff00ff"/>
+<g id="west-active-tab-topleft"><path d="M 8,164 Q 8,158 14,158 L 14,164 Z" fill="#262626" fill-opacity="0.12"/></g>
+<g id="west-active-tab-top"><rect x="14" y="158" width="54" height="6" fill="#262626" fill-opacity="0.12"/></g>
+<g id="west-active-tab-topright"><path d="M 68,158 Q 74,158 74,164 L 68,164 Z" fill="#262626" fill-opacity="0.12"/></g>
+<g id="west-active-tab-left"><rect x="8" y="164" width="6" height="22" fill="#262626" fill-opacity="0.12"/></g>
+<g id="west-active-tab-center"><rect x="14" y="164" width="54" height="22" fill="#262626" fill-opacity="0.12"/></g>
+<g id="west-active-tab-right"><rect x="68" y="164" width="6" height="22" fill="#262626" fill-opacity="0.12"/></g>
+<g id="west-active-tab-bottomleft"><path d="M 8,186 L 14,186 L 14,192 Q 8,192 8,186 Z" fill="#262626" fill-opacity="0.12"/></g>
+<g id="west-active-tab-bottom"><rect x="14" y="186" width="54" height="6" fill="#262626" fill-opacity="0.12"/></g>
+<g id="west-active-tab-bottomright"><path d="M 68,186 L 74,186 Q 74,192 68,192 Z" fill="#262626" fill-opacity="0.12"/></g>
+<rect id="west-active-tab-hint-top-margin" x="90" y="158" width="5" height="5" fill="#ff00ff"/>
+<rect id="west-active-tab-hint-right-margin" x="102" y="158" width="5" height="5" fill="#ff00ff"/>
+<rect id="west-active-tab-hint-bottom-margin" x="114" y="158" width="5" height="5" fill="#ff00ff"/>
+<rect id="west-active-tab-hint-left-margin" x="126" y="158" width="5" height="5" fill="#ff00ff"/>
+
+</svg>

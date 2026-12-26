@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Abstract Settings
+Comment=Configure Abstract transparency and blur
+Exec=abstract-settings
+Icon=preferences-desktop-theme
+Terminal=false
+Categories=Settings;DesktopSettings;Qt;

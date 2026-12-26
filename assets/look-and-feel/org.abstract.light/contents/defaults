@@ -1,0 +1,13 @@
+[kdeglobals][General]
+ColorScheme=AbstractLight
+
+[kdeglobals][KDE]
+widgetStyle=Abstract
+
+[plasmarc][Theme]
+name=Abstract-Light-Custom
+
+[kwinrc][org.kde.kdecoration2]
+library=org.kde.abstract
+theme=Abstract
+NoPlugin=false

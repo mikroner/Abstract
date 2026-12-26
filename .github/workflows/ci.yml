@@ -1,0 +1,92 @@
+name: Validate and build Abstract
+
+on:
+  push:
+    branches: [main, master]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: abstract-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validation:
+    name: Offline validation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Validate shell scripts
+        run: |
+          set -euo pipefail
+          for script in ./*.sh scripts/*.sh .github/scripts/*.sh; do
+            bash -n "$script"
+          done
+      - name: Run offline tests
+        run: |
+          set -euo pipefail
+          python3 tests/validate-assets.py
+          python3 tests/test-transparency.py
+          python3 tests/test-rpm-policy.py
+          python3 tests/test-source-distribution.py
+          python3 tests/test-source-archive.py
+      - name: Package source and Store assets
+        run: |
+          set -euo pipefail
+          ./build-source.sh
+          ./build-store.sh
+          (cd Dists && sha256sum --check *-source.tar.gz.sha256)
+
+  fedora:
+    name: Fedora ${{ matrix.fedora }} RPM check
+    needs: validation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        fedora: ["44", "45"]
+    env:
+      FEDORA_RELEASE: ${{ matrix.fedora }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Prepare isolated build inputs
+        run: |
+          set -euo pipefail
+          ./build-source.sh
+          version=$(awk '/^Version:/ {print $2; exit}' packaging/abstract.spec)
+          release=$(awk '/^Release:/ {sub(/%.*/, "", $2); print $2; exit}' packaging/abstract.spec)
+          mkdir -p "$RUNNER_TEMP/abstract-input" "$RUNNER_TEMP/abstract-output"
+          cp "Dists/Abstract-$version-$release-source.tar.gz" "$RUNNER_TEMP/abstract-input/Abstract-$version.tar.gz"
+          cp packaging/abstract.spec "$RUNNER_TEMP/abstract-input/abstract.spec"
+          cp .github/scripts/fedora-rpm.sh "$RUNNER_TEMP/abstract-input/fedora-rpm.sh"
+      - name: Build, test and verify RPM in separate Fedora containers
+        run: |
+          set -euo pipefail
+          image="docker.io/library/fedora:$FEDORA_RELEASE"
+          docker pull "$image"
+          # Use the same image ID for the build and separate install container.
+          image_id=$(docker image inspect --format '{{.Id}}' "$image")
+          mounts=(
+            --mount "type=bind,source=$RUNNER_TEMP/abstract-input,target=/input,readonly"
+            --mount "type=bind,source=$RUNNER_TEMP/abstract-output,target=/output"
+          )
+          docker run --rm "${mounts[@]}" "$image_id" /bin/bash /input/fedora-rpm.sh build "$FEDORA_RELEASE"
+          docker run --rm "${mounts[@]}" "$image_id" /bin/bash /input/fedora-rpm.sh verify "$FEDORA_RELEASE"
+          (cd "$RUNNER_TEMP/abstract-output" && sha256sum *.rpm > SHA256SUMS)
+      - name: Upload development RPM and checksums
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: abstract-fedora-${{ matrix.fedora }}-development
+          path: ${{ runner.temp }}/abstract-output/
+          if-no-files-found: error
+          retention-days: 14

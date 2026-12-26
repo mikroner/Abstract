@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="112" viewBox="0 0 160 112">
+<g id="header-topleft"><rect x="8" y="8" width="1" height="1" fill="#EDEDED" fill-opacity="0.03"/></g>
+<g id="header-top"><rect x="9" y="8" width="64" height="1" fill="#EDEDED" fill-opacity="0.03"/></g>
+<g id="header-topright"><rect x="73" y="8" width="1" height="1" fill="#EDEDED" fill-opacity="0.03"/></g>
+<g id="header-left"><rect x="8" y="9" width="1" height="32" fill="#EDEDED" fill-opacity="0.03"/></g>
+<g id="header-center"><rect x="9" y="9" width="64" height="32" fill="#EDEDED" fill-opacity="0.03"/></g>
+<g id="header-right"><rect x="73" y="9" width="1" height="32" fill="#EDEDED" fill-opacity="0.03"/></g>
+<g id="header-bottomleft"><rect x="8" y="41" width="1" height="1" fill="#EDEDED" fill-opacity="0.03"/></g>
+<g id="header-bottom"><rect x="9" y="41" width="64" height="1" fill="#EDEDED" fill-opacity="0.03"/></g>
+<g id="header-bottomright"><rect x="73" y="41" width="1" height="1" fill="#EDEDED" fill-opacity="0.03"/></g>
+<rect id="header-hint-top-margin" x="90" y="8" width="8" height="8" fill="#ff00ff"/>
+<rect id="header-hint-right-margin" x="102" y="8" width="8" height="8" fill="#ff00ff"/>
+<rect id="header-hint-bottom-margin" x="114" y="8" width="8" height="8" fill="#ff00ff"/>
+<rect id="header-hint-left-margin" x="126" y="8" width="8" height="8" fill="#ff00ff"/>
+<g id="footer-topleft"><rect x="8" y="58" width="1" height="1" fill="#EDEDED" fill-opacity="0.03"/></g>
+<g id="footer-top"><rect x="9" y="58" width="64" height="1" fill="#EDEDED" fill-opacity="0.03"/></g>
+<g id="footer-topright"><rect x="73" y="58" width="1" height="1" fill="#EDEDED" fill-opacity="0.03"/></g>
+<g id="footer-left"><rect x="8" y="59" width="1" height="32" fill="#EDEDED" fill-opacity="0.03"/></g>
+<g id="footer-center"><rect x="9" y="59" width="64" height="32" fill="#EDEDED" fill-opacity="0.03"/></g>
+<g id="footer-right"><rect x="73" y="59" width="1" height="32" fill="#EDEDED" fill-opacity="0.03"/></g>
+<g id="footer-bottomleft"><rect x="8" y="91" width="1" height="1" fill="#EDEDED" fill-opacity="0.03"/></g>
+<g id="footer-bottom"><rect x="9" y="91" width="64" height="1" fill="#EDEDED" fill-opacity="0.03"/></g>
+<g id="footer-bottomright"><rect x="73" y="91" width="1" height="1" fill="#EDEDED" fill-opacity="0.03"/></g>
+<rect id="footer-hint-top-margin" x="90" y="58" width="8" height="8" fill="#ff00ff"/>
+<rect id="footer-hint-right-margin" x="102" y="58" width="8" height="8" fill="#ff00ff"/>
+<rect id="footer-hint-bottom-margin" x="114" y="58" width="8" height="8" fill="#ff00ff"/>
+<rect id="footer-hint-left-margin" x="126" y="58" width="8" height="8" fill="#ff00ff"/>
+<rect id="hint-top-margin" x="90" y="98" width="8" height="8" fill="#ff00ff"/><rect id="hint-right-margin" x="102" y="98" width="8" height="8" fill="#ff00ff"/><rect id="hint-bottom-margin" x="114" y="98" width="8" height="8" fill="#ff00ff"/><rect id="hint-left-margin" x="126" y="98" width="8" height="8" fill="#ff00ff"/>
+</svg>

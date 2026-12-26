@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="112" viewBox="0 0 160 112">
+<g id="topleft"><path d="M 8,14 Q 8,8 14,8 L 14,14 Z" fill="#252525" fill-opacity="1"/></g>
+<g id="top"><rect x="14" y="8" width="54" height="6" fill="#252525" fill-opacity="1"/><rect x="14" y="8" width="54" height="1" fill="#505050" opacity=".72"/></g>
+<g id="topright"><path d="M 68,8 Q 74,8 74,14 L 68,14 Z" fill="#252525" fill-opacity="1"/></g>
+<g id="left"><rect x="8" y="14" width="6" height="22" fill="#252525" fill-opacity="1"/></g>
+<g id="center"><rect x="14" y="14" width="54" height="22" fill="#252525" fill-opacity="1"/></g>
+<g id="right"><rect x="68" y="14" width="6" height="22" fill="#252525" fill-opacity="1"/></g>
+<g id="bottomleft"><path d="M 8,36 L 14,36 L 14,42 Q 8,42 8,36 Z" fill="#252525" fill-opacity="1"/></g>
+<g id="bottom"><rect x="14" y="36" width="54" height="6" fill="#252525" fill-opacity="1"/></g>
+<g id="bottomright"><path d="M 68,36 L 74,36 Q 74,42 68,42 Z" fill="#252525" fill-opacity="1"/></g>
+<rect id="hint-top-margin" x="90" y="8" width="8" height="8" fill="#ff00ff"/>
+<rect id="hint-right-margin" x="102" y="8" width="8" height="8" fill="#ff00ff"/>
+<rect id="hint-bottom-margin" x="114" y="8" width="8" height="8" fill="#ff00ff"/>
+<rect id="hint-left-margin" x="126" y="8" width="8" height="8" fill="#ff00ff"/>
+<g id="mask-topleft"><path d="M 8,64 Q 8,58 14,58 L 14,64 Z" fill="#FFFFFF" fill-opacity="1"/></g>
+<g id="mask-top"><rect x="14" y="58" width="54" height="6" fill="#FFFFFF" fill-opacity="1"/></g>
+<g id="mask-topright"><path d="M 68,58 Q 74,58 74,64 L 68,64 Z" fill="#FFFFFF" fill-opacity="1"/></g>
+<g id="mask-left"><rect x="8" y="64" width="6" height="22" fill="#FFFFFF" fill-opacity="1"/></g>
+<g id="mask-center"><rect x="14" y="64" width="54" height="22" fill="#FFFFFF" fill-opacity="1"/></g>
+<g id="mask-right"><rect x="68" y="64" width="6" height="22" fill="#FFFFFF" fill-opacity="1"/></g>
+<g id="mask-bottomleft"><path d="M 8,86 L 14,86 L 14,92 Q 8,92 8,86 Z" fill="#FFFFFF" fill-opacity="1"/></g>
+<g id="mask-bottom"><rect x="14" y="86" width="54" height="6" fill="#FFFFFF" fill-opacity="1"/></g>
+<g id="mask-bottomright"><path d="M 68,86 L 74,86 Q 74,92 68,92 Z" fill="#FFFFFF" fill-opacity="1"/></g>
+
+</svg>

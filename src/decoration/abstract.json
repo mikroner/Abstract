@@ -1,0 +1,11 @@
+{
+  "KPlugin": {
+    "Id": "org.kde.abstract",
+    "Name": "Abstract",
+    "Description": "Subtle raised frosted title bars and neutral filled controls",
+    "Version": "0.5.0",
+    "License": "GPL-3.0-or-later",
+    "ServiceTypes": ["org.kde.kdecoration3"]
+  },
+  "org.kde.kdecoration3": {"blur": true, "recommendedBorderSize": "Tiny"}
+}

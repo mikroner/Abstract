@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="62" viewBox="0 0 160 62">
+<g id="topleft"><rect x="8" y="8" width="1" height="1" fill="#262626" fill-opacity="0.03"/></g>
+<g id="top"><rect x="9" y="8" width="64" height="1" fill="#262626" fill-opacity="0.03"/></g>
+<g id="topright"><rect x="73" y="8" width="1" height="1" fill="#262626" fill-opacity="0.03"/></g>
+<g id="left"><rect x="8" y="9" width="1" height="32" fill="#262626" fill-opacity="0.03"/></g>
+<g id="center"><rect x="9" y="9" width="64" height="32" fill="#262626" fill-opacity="0.03"/></g>
+<g id="right"><rect x="73" y="9" width="1" height="32" fill="#262626" fill-opacity="0.03"/></g>
+<g id="bottomleft"><rect x="8" y="41" width="1" height="1" fill="#262626" fill-opacity="0.03"/></g>
+<g id="bottom"><rect x="9" y="41" width="64" height="1" fill="#262626" fill-opacity="0.03"/></g>
+<g id="bottomright"><rect x="73" y="41" width="1" height="1" fill="#262626" fill-opacity="0.03"/></g>
+<rect id="hint-top-margin" x="90" y="8" width="4" height="4" fill="#ff00ff"/>
+<rect id="hint-right-margin" x="102" y="8" width="4" height="4" fill="#ff00ff"/>
+<rect id="hint-bottom-margin" x="114" y="8" width="4" height="4" fill="#ff00ff"/>
+<rect id="hint-left-margin" x="126" y="8" width="4" height="4" fill="#ff00ff"/>
+
+</svg>

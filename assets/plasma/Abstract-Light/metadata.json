@@ -1,0 +1,11 @@
+{
+  "KPlugin": {
+    "Id": "Abstract-Light",
+    "Name": "Abstract Light",
+    "Description": "Pure Neutral frosted Plasma surfaces",
+    "Version": "0.5.0.19",
+    "License": "GPL-3.0-or-later",
+    "EnabledByDefault": true
+  },
+  "X-Plasma-API": "5.0"
+}

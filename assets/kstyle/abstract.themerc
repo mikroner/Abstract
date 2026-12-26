@@ -1,0 +1,7 @@
+[KDE]
+WidgetStyle=Abstract
+
+[Misc]
+Name=Abstract
+Comment=Neutral, modern Plasma 6 application style
+ConfigPage=kstyle_config/abstractstyleconfig

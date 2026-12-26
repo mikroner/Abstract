@@ -1,0 +1,73 @@
+name: Bug report
+description: Report a problem with Abstract or its installation
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check existing issues and test the matching Abstract profile. This is a public repository: remove personal information, network addresses and credentials from screenshots or logs.
+  - type: input
+    id: abstract-version
+    attributes:
+      label: Abstract version and package release
+      placeholder: "e.g. 0.5.0-19; RPM, source, or KDE Store Assets"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Linux distribution, architecture and Plasma version
+      placeholder: "e.g. Fedora 45 x86_64, Plasma 6.8.1"
+    validations:
+      required: true
+  - type: input
+    id: libraries
+    attributes:
+      label: Qt, KDE Frameworks and Plasma Union versions (if known)
+      placeholder: "List relevant versions or say unknown"
+  - type: dropdown
+    id: display-server
+    attributes:
+      label: Display session
+      options:
+        - Wayland
+        - X11
+        - Unknown / not applicable
+    validations:
+      required: true
+  - type: dropdown
+    id: theme
+    attributes:
+      label: Abstract profile
+      options:
+        - Dark
+        - Light
+        - Both
+        - Not applicable
+    validations:
+      required: true
+  - type: input
+    id: affected
+    attributes:
+      label: Affected application, page or build command
+      placeholder: "e.g. System Settings — Display Configuration"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include relevant opacity, blur and enable switches, and whether the app was restarted.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Actual and expected results
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Sanitized screenshots or logs
+      description: For build errors include the actual compiler or test error, not just the final build failure.

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="112" viewBox="0 0 160 112">
+<g id="topleft"><rect x="8" y="8" width="1" height="1" fill="#EDEDED" fill-opacity="0"/></g>
+<g id="top"><rect x="9" y="8" width="64" height="1" fill="#EDEDED" fill-opacity="0"/></g>
+<g id="topright"><rect x="73" y="8" width="1" height="1" fill="#EDEDED" fill-opacity="0"/></g>
+<g id="left"><rect x="8" y="9" width="1" height="32" fill="#EDEDED" fill-opacity="0"/></g>
+<g id="center"><rect x="9" y="9" width="64" height="32" fill="#EDEDED" fill-opacity="0"/></g>
+<g id="right"><rect x="73" y="9" width="1" height="32" fill="#EDEDED" fill-opacity="0"/></g>
+<g id="bottomleft"><rect x="8" y="41" width="1" height="1" fill="#EDEDED" fill-opacity="0"/></g>
+<g id="bottom"><rect x="9" y="41" width="64" height="1" fill="#EDEDED" fill-opacity="0"/></g>
+<g id="bottomright"><rect x="73" y="41" width="1" height="1" fill="#EDEDED" fill-opacity="0"/></g>
+<rect id="hint-top-margin" x="90" y="8" width="2" height="2" fill="#ff00ff"/>
+<rect id="hint-right-margin" x="102" y="8" width="2" height="2" fill="#ff00ff"/>
+<rect id="hint-bottom-margin" x="114" y="8" width="2" height="2" fill="#ff00ff"/>
+<rect id="hint-left-margin" x="126" y="8" width="2" height="2" fill="#ff00ff"/>
+<g id="mask-topleft"><rect x="8" y="58" width="1" height="1" fill="#FFFFFF" fill-opacity="0"/></g>
+<g id="mask-top"><rect x="9" y="58" width="64" height="1" fill="#FFFFFF" fill-opacity="0"/></g>
+<g id="mask-topright"><rect x="73" y="58" width="1" height="1" fill="#FFFFFF" fill-opacity="0"/></g>
+<g id="mask-left"><rect x="8" y="59" width="1" height="32" fill="#FFFFFF" fill-opacity="0"/></g>
+<g id="mask-center"><rect x="9" y="59" width="64" height="32" fill="#FFFFFF" fill-opacity="0"/></g>
+<g id="mask-right"><rect x="73" y="59" width="1" height="32" fill="#FFFFFF" fill-opacity="0"/></g>
+<g id="mask-bottomleft"><rect x="8" y="91" width="1" height="1" fill="#FFFFFF" fill-opacity="0"/></g>
+<g id="mask-bottom"><rect x="9" y="91" width="64" height="1" fill="#FFFFFF" fill-opacity="0"/></g>
+<g id="mask-bottomright"><rect x="73" y="91" width="1" height="1" fill="#FFFFFF" fill-opacity="0"/></g>
+
+</svg>

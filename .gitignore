@@ -1,0 +1,27 @@
+/build/
+/build-*/
+/Dists/*
+!/Dists/.gitkeep
+__pycache__/
+*.user
+
+# Local build products and development artifacts
+CMakeUserPresets.json
+CMakeCache.txt
+CMakeFiles/
+*.py[cod]
+*.rpm
+*.patch
+*.diff
+*.tar.gz
+*.zip
+*.log
+
+# Local editor/credential files
+.codex/
+.idea/
+.vscode/
+.env
+.env.*
+*.pem
+*.key

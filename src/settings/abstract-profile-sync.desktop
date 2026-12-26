@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Abstract appearance profile synchronization
+Exec=abstract-profile-sync
+OnlyShowIn=KDE;
+NoDisplay=true
+X-KDE-autostart-phase=2

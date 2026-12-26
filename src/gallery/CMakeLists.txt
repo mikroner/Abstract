@@ -1,0 +1,8 @@
+add_executable(abstract-gallery main.cpp)
+target_link_libraries(abstract-gallery PRIVATE Qt6::Widgets)
+target_compile_definitions(abstract-gallery PRIVATE ABSTRACT_PLUGIN_DIR="${CMAKE_BINARY_DIR}/plugins")
+install(TARGETS abstract-gallery RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+if(BUILD_TESTING)
+    add_test(NAME abstract-widget-smoke COMMAND abstract-gallery --smoke)
+    set_tests_properties(abstract-widget-smoke PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_PLUGIN_PATH=${CMAKE_BINARY_DIR}/plugins")
+endif()

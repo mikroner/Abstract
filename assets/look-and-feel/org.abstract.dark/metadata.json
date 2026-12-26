@@ -1,0 +1,10 @@
+{
+  "KPackageStructure": "Plasma/LookAndFeel",
+  "KPlugin": {
+    "Id": "org.abstract.dark",
+    "Name": "Abstract Dark",
+    "Description": "Abstract neutral appearance with configurable frosted surfaces",
+    "Version": "0.5.0",
+    "License": "GPL-3.0-or-later"
+  }
+}
