@@ -15,6 +15,9 @@ color schemes and a dedicated settings editor.
 ### Abstract Plasma Dark Theme
 ![Abstract Settings](docs/screenshots/plasma_dark_theme.png)
 
+### Abstract Plasma Dark Theme Start Menu (kickoff)
+![Abstract Settings](docs/screenshots/kickoff.png)
+
 ### Discover
 ![Discover](docs/screenshots/discover.png)
 
