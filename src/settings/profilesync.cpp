@@ -38,14 +38,13 @@ bool writeStrength(const QVariant &value)
 void synchronize()
 {
     const auto root=configRoot();
-    QSettings globals(root+"/kdeglobals",QSettings::IniFormat);
     QSettings profiles(root+"/Abstract/transparency.ini",QSettings::IniFormat);
     QSettings runtime(root+"/Abstract/profile-runtime.ini",QSettings::IniFormat);
     QSettings kwin(root+"/kwinrc",QSettings::IniFormat);
-    const auto scheme=globals.value("General/ColorScheme").toString();
-    const bool dark=scheme=="AbstractDark", light=scheme=="AbstractLight";
+    const auto scheme=Abstract::selectedColorScheme();
+    const auto profile=Abstract::abstractSchemeProfile(scheme);
     const auto old=kwin.value("Effect-blur/BlurStrength");
-    if(!dark && !light) {
+    if(!profile) {
         // Only restore our own last value; don't undo manual changes in KWin.
         if(runtime.contains("LastApplied")) {
             if(old.toInt()==runtime.value("LastApplied").toInt() &&
@@ -54,7 +53,7 @@ void synchronize()
         }
         return;
     }
-    const auto mode=dark?QStringLiteral("Dark/"):QStringLiteral("Light/");
+    const auto mode=Abstract::profilePrefix(*profile);
     const int percent=std::clamp(profiles.value(mode+"BlurStrength",Abstract::defaultKWinBlurStrength).toInt(),0,100);
     // KWin's built-in blur effect has 15 discrete strength steps. Zero
     // represents the weakest step; the existing per-region blur switches

@@ -4,6 +4,8 @@
 #include "../common/decorationsettings.h"
 #include <QCoreApplication>
 #include <QTemporaryDir>
+#include <QFile>
+#include <utility>
 
 int main(int argc,char **argv)
 {
@@ -60,6 +62,17 @@ int main(int argc,char **argv)
     if(currentProfileMode()!=ProfileMode::Light || readDolphinValues()!=light)return 8;
     globals.setValue("General/ColorScheme","AbstractDark");globals.sync();
     if(currentProfileMode()!=ProfileMode::Dark || readDolphinValues()!=dark)return 9;
+    // KDE writes a literal [General] group, not QSettings' [%General].
+    for(const auto &[id,mode]:{std::pair{"AbstractCustomRoseLight",ProfileMode::Light},
+                              std::pair{"AbstractCustomWineDark",ProfileMode::Dark}}) {
+        QFile kdeglobals(tmp.filePath("kdeglobals"));
+        if(!kdeglobals.open(QIODevice::WriteOnly|QIODevice::Truncate)
+           || kdeglobals.write(QByteArray("[General]\nColorScheme=")+id+"\n")<0)return 13;
+        kdeglobals.close();
+        if(currentProfileMode()!=mode || abstractSchemeProfile(id)!=mode ||
+           readDolphinValues()!=(mode==ProfileMode::Light?light:dark))return 14;
+    }
+    if(abstractSchemeProfile("UnrelatedLight") || abstractSchemeProfile("AbstractRed"))return 15;
     // Existing global titlebar flags migrate by fallback, with no change to
     // either profile until that profile is explicitly saved.
     QSettings decoration(tmp.filePath("abstractdecorationrc"),QSettings::IniFormat);

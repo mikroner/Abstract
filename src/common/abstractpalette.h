@@ -1,44 +1,152 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
+#include "profilemode.h"
+#include <KConfig>
+#include <KConfigGroup>
 #include <QPalette>
 #include <QColor>
+#include <QFileInfo>
+#include <QFileSystemWatcher>
+#include <QDir>
+#include <algorithm>
+#include <optional>
 
 namespace Abstract::Palette {
-enum class Mode { Other, Light, Dark };
-inline Mode mode(const QPalette &p)
+// A scheme describes actual colors, independently of its opacity profile.
+// No new native code is required to add an Abstract<Name>Dark/Light scheme.
+struct Scheme {
+    ProfileMode mode;
+    QColor window, base, button;
+    QColor activeHeader, activeText;
+    QColor inactiveWindow, inactiveBase, inactiveAlternate, inactiveHeader, inactiveHighlight, inactiveText;
+    bool matches(const QPalette &p) const {
+        return p.color(QPalette::Active,QPalette::Base)==base &&
+            (p.color(QPalette::Active,QPalette::Window)==window || p.color(QPalette::Active,QPalette::Button)==button);
+    }
+    QColor header(bool active) const {return active?activeHeader:inactiveHeader;}
+    QColor text(bool active) const {return active?activeText:inactiveText;}
+};
+inline QColor shifted(QColor c,ProfileMode mode)
 {
-    const QColor win=p.color(QPalette::Active,QPalette::Window);
-    const QColor base=p.color(QPalette::Active,QPalette::Base);
-    const QColor button=p.color(QPalette::Active,QPalette::Button);
-    if(base==QColor("#1c1c1c") && (win==QColor("#252525") || button==QColor("#353535")))
-        return Mode::Dark;
-    if(base==QColor("#ffffff") && (win==QColor("#ededed") || button==QColor("#dedede")))
-        return Mode::Light;
-    return Mode::Other;
+    const int delta=mode==ProfileMode::Dark?32:-12;
+    const auto shift=[&](int v){return std::clamp(v+delta,0,255);};
+    return QColor(shift(c.red()),shift(c.green()),shift(c.blue()));
 }
-inline QColor header(Mode m,bool active)
+inline std::optional<Scheme> readScheme(const QString &path,ProfileMode mode)
 {
-    return QColor(m==Mode::Dark?(active?"#353535":"#555555"):(active?"#dedede":"#d2d2d2"));
+    KConfig config(path,KConfig::SimpleConfig);
+    const auto read=[&](const char *name,const char *key,bool inactive=false,QColor fallback=QColor()) {
+        auto group=config.group(name);
+        if(inactive)group=group.group("Inactive");
+        return group.readEntry(key,fallback);
+    };
+    const auto window=read("Colors:Window","BackgroundNormal");
+    const auto base=read("Colors:View","BackgroundNormal");
+    const auto button=read("Colors:Button","BackgroundNormal");
+    const auto alternate=read("Colors:View","BackgroundAlternate",false,base);
+    const auto selection=read("Colors:Selection","BackgroundNormal");
+    const auto ink=read("Colors:Window","ForegroundNormal");
+    if(!window.isValid() || !base.isValid() || !button.isValid() || !ink.isValid() || !selection.isValid())
+        return std::nullopt;
+    const auto header=read("Colors:Header","BackgroundNormal",false,button);
+    const auto headerText=read("Colors:Header","ForegroundNormal",false,ink);
+    const auto wm=config.group("WM");
+    const auto inactiveHeader=read("Colors:Header","BackgroundNormal",true,
+                                  wm.readEntry("inactiveBackground",shifted(header,mode)));
+    const auto inactiveText=read("Colors:Header","ForegroundNormal",true,
+                                wm.readEntry("inactiveForeground",QColor(mode==ProfileMode::Dark?"#b8b8b8":"#a0a0a0")));
+    return Scheme{mode,window,base,button,header,headerText,
+        read("Colors:Window","BackgroundNormal",true,shifted(window,mode)),
+        read("Colors:View","BackgroundNormal",true,shifted(base,mode)),
+        read("Colors:View","BackgroundAlternate",true,shifted(alternate,mode)),
+        inactiveHeader,read("Colors:Selection","BackgroundNormal",true,shifted(selection,mode)),inactiveText};
 }
-inline QColor text(Mode m,bool active)
+
+// Keep the original neutral presets as a fallback for synthetic palettes
+// (gallery/smoke tests) and older installations without a .colors file.
+inline const Scheme &legacy(ProfileMode mode)
 {
-    return QColor(m==Mode::Dark?(active?"#ededed":"#b8b8b8"):(active?"#262626":"#a0a0a0"));
+    static const Scheme dark{ProfileMode::Dark,QColor("#252525"),QColor("#1c1c1c"),QColor("#353535"),
+        QColor("#353535"),QColor("#ededed"),QColor("#454545"),QColor("#3c3c3c"),QColor("#424242"),
+        QColor("#555555"),QColor("#49616f"),QColor("#b8b8b8")};
+    static const Scheme light{ProfileMode::Light,QColor("#ededed"),QColor("#ffffff"),QColor("#dedede"),
+        QColor("#dedede"),QColor("#262626"),QColor("#e1e1e1"),QColor("#f3f3f3"),QColor("#ebebeb"),
+        QColor("#d2d2d2"),QColor("#d5e4ed"),QColor("#a0a0a0")};
+    return mode==ProfileMode::Dark?dark:light;
 }
-inline void applyInactive(QPalette &p)
+
+// Resolve the user's selected scheme once, then reload on config/file
+// changes (including atomic replacements). No disk reads on paint paths.
+class SchemeCache {
+public:
+    SchemeCache() {
+        QObject::connect(&watcher,&QFileSystemWatcher::fileChanged,&watcher,[this]{reload();});
+        QObject::connect(&watcher,&QFileSystemWatcher::directoryChanged,&watcher,[this]{reload();});
+        reload();
+    }
+    void reload() {
+        id=selectedColorScheme();
+        const auto mode=abstractSchemeProfile(id);
+        const auto path=mode?QStandardPaths::locate(QStandardPaths::GenericDataLocation,
+                            QStringLiteral("color-schemes/")+id+QStringLiteral(".colors")):QString();
+        colors=path.isEmpty()?std::nullopt:readScheme(path,*mode);
+        const auto globals=QStandardPaths::writableLocation(QStandardPaths::ConfigLocation)+"/kdeglobals";
+        QStringList paths{globals,QFileInfo(globals).absolutePath()};
+        const auto userSchemes=QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation)+"/color-schemes";
+        paths<<userSchemes;
+        if(!path.isEmpty())paths<<path<<QFileInfo(path).absolutePath();
+        auto watched=watcher.files()+watcher.directories();
+        for(const auto &old:watched)if(!paths.contains(old))watcher.removePath(old);
+        for(const auto &p:paths)
+            if(QFileInfo::exists(p) && !watcher.files().contains(p) && !watcher.directories().contains(p))
+                watcher.addPath(p);
+    }
+    QString id;
+    std::optional<Scheme> colors;
+private:
+    QFileSystemWatcher watcher;
+};
+inline SchemeCache &selected()
 {
-    const auto m=mode(p);
-    if(m==Mode::Other)return;
-    const bool dark=m==Mode::Dark;
+    static SchemeCache cache;
+    return cache;
+}
+inline const Scheme *match(const QPalette &p)
+{
+    const auto &cache=selected();
+    if(cache.colors && cache.colors->matches(p))return &*cache.colors;
+    for(auto mode:{ProfileMode::Dark,ProfileMode::Light}) {
+        const auto &scheme=legacy(mode);
+        if(scheme.matches(p))return &scheme;
+    }
+    return nullptr;
+}
+inline const Scheme *matchHeader(const QColor &bg,const QColor &ink)
+{
+    const auto &cache=selected();
+    if(cache.colors && bg==cache.colors->header(true) && ink==cache.colors->text(true))return &*cache.colors;
+    for(auto mode:{ProfileMode::Dark,ProfileMode::Light}) {
+        const auto &scheme=legacy(mode);
+        if(bg==scheme.header(true) && ink==scheme.text(true))return &scheme;
+    }
+    return nullptr;
+}
+inline void applyInactive(QPalette &p,const Scheme &scheme)
+{
     const auto set=[&](QPalette::ColorRole role,const QColor &c) {p.setColor(QPalette::Inactive,role,c);};
-    set(QPalette::Window,QColor(dark?"#454545":"#e1e1e1"));
-    set(QPalette::Base,QColor(dark?"#3c3c3c":"#f3f3f3"));
-    set(QPalette::AlternateBase,QColor(dark?"#424242":"#ebebeb"));
-    set(QPalette::Button,header(m,false));
-    set(QPalette::ToolTipBase,header(m,false));
-    set(QPalette::Highlight,QColor(dark?"#49616f":"#d5e4ed"));
+    set(QPalette::Window,scheme.inactiveWindow);
+    set(QPalette::Base,scheme.inactiveBase);
+    set(QPalette::AlternateBase,scheme.inactiveAlternate);
+    set(QPalette::Button,scheme.inactiveHeader);
+    set(QPalette::ToolTipBase,scheme.inactiveHeader);
+    set(QPalette::Highlight,scheme.inactiveHighlight);
     for(auto role:{QPalette::WindowText,QPalette::Text,QPalette::ButtonText,
                    QPalette::ToolTipText,QPalette::PlaceholderText,QPalette::HighlightedText,
                    QPalette::BrightText,QPalette::Link,QPalette::LinkVisited})
-        set(role,text(m,false));
+        set(role,scheme.inactiveText);
+}
+inline void applyInactive(QPalette &p)
+{
+    if(const auto *scheme=match(p))applyInactive(p,*scheme);
 }
 }

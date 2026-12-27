@@ -23,14 +23,14 @@ if '--resultdir' in a:
     out=pathlib.Path(a[a.index('--resultdir')+1])
     out.mkdir(parents=True,exist_ok=True)
 if '--buildsrpm' in a:
-    (out/f'abstract-0.5.0-19.fc{release}.src.rpm').touch()
+    (out/f'abstract-0.5.0-20.fc{release}.src.rpm').touch()
 elif '--rebuild' in a:
     names=['abstract','abstract-debuginfo']
     if os.environ.get('FAIL_MODE')=='extra': names.append('abstract-style')
     if os.environ.get('FAIL_MODE')=='missing': names.remove('abstract')
     for name in names:
         dist='99' if name=='abstract' and os.environ.get('FAIL_MODE')=='wrong-dist' else release
-        (out/f'{name}-0.5.0-19.fc{dist}.x86_64.rpm').touch()
+        (out/f'{name}-0.5.0-20.fc{dist}.x86_64.rpm').touch()
 elif '--install' in a:
     assert '--no-bootstrap-chroot' in a
     files=[pathlib.Path(x) for x in a[a.index('--install')+1:]]
@@ -101,7 +101,7 @@ class PolicyTests(unittest.TestCase):
     def test_both_targets_default(self):
         result,cmds,published,archived=self.exercise()
         self.assertEqual(result.returncode,0,result.stdout)
-        self.assertEqual(published,['abstract-0.5.0-19.fc44.x86_64.rpm','abstract-0.5.0-19.fc45.x86_64.rpm','previous.rpm'])
+        self.assertEqual(published,['abstract-0.5.0-20.fc44.x86_64.rpm','abstract-0.5.0-20.fc45.x86_64.rpm','previous.rpm'])
         self.assertEqual(len(archived),8)
         self.assertIn('previous.rpm',published)
         for release in ('44','45'):

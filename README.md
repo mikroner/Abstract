@@ -5,7 +5,7 @@ translucency, blur and separate Dark and Light appearance profiles. It brings
 together a native Qt 6 application style, KWin window decoration, Plasma style,
 color schemes and a dedicated settings editor.
 
-**Development preview · version 0.5.0, packaging release 19**
+**Development preview · version 0.5.0, packaging release 20**
 
 ## Screenshots
 
@@ -65,7 +65,8 @@ color schemes and a dedicated settings editor.
 | Plasma 5, Qt 5, non-Linux desktops | Not supported |
 | GTK, Chromium/Chrome custom rendering | Outside the current scope |
 
-The latest release 19 defaults and assets have passed offline validation.
+Release 20 adds compatible custom color schemes without a native code change
+for each new palette. Defaults and installed neutral assets are unchanged.
 Native compilation and compositor testing of this exact revision still require
 verification. The complete native edition requires compatible Qt 6 (CMake
 minimum 6.8), KDE Frameworks 6, KDecoration3, the Qt 6 Breeze style and a
@@ -94,10 +95,10 @@ Open the repository's **Releases** tab and download the single RPM matching
 your Fedora release, when available. For example, from the download directory:
 
 ```bash
-sudo dnf install ./abstract-0.5.0-19.fc45.x86_64.rpm
+sudo dnf install ./abstract-0.5.0-20.fc45.x86_64.rpm
 ```
 
-For Fedora 44 use `abstract-0.5.0-19.fc44.x86_64.rpm` instead. DNF can upgrade an
+For Fedora 44 use `abstract-0.5.0-20.fc44.x86_64.rpm` instead. DNF can upgrade an
 existing Abstract RPM; do not uninstall it first. Previous split Abstract packages
 are replaced automatically by the monolithic RPM.
 
@@ -161,6 +162,40 @@ profile** restores values and default enable/blur switches for the selected mode
 
 For help with custom styles, profile migration, blur, or advanced settings,
 see [Configuration](docs/CONFIGURATION.md).
+
+## Creating or installing additional color schemes
+
+Starting with release 0.5.0-20, compatible custom color schemes share the
+existing Dark and Light transparency profiles. No native recompilation is
+needed for each new color.
+
+**Required naming convention:** the KDE color scheme ID must start with
+`Abstract` and end with `Dark` or `Light`. The `.colors` filename must
+match that ID exactly (before the extension), and the file's
+`[General] ColorScheme` entry must use the same ID.
+
+| Example filename | Shared transparency profile |
+| --- | --- |
+| `AbstractRedDark.colors` | Dark |
+| `AbstractRedLight.colors` | Light |
+| `AbstractBlueDark.colors` | Dark |
+| `AbstractGreenLight.colors` | Light |
+
+These are examples of compatible names, not a list of bundled schemes.
+A descriptive display name can contain spaces; use only letters, digits,
+hyphens or underscores in the optional variant part of the ID.
+
+Create a new scheme from one of the original Abstract color schemes, retaining
+the KDE color groups and consistent active/inactive colors. Install it under
+`~/.local/share/color-schemes/`, select it in **System Settings → Colors**,
+and keep the **Abstract** application style and window decoration selected.
+Enable the desired profile's transparency options in Abstract Settings and
+restart affected applications.
+
+For the exact file format, an example and troubleshooting, see
+[Custom color schemes](docs/CONFIGURATION.md#custom-color-schemes).
+This changes the KDE application palette, not the separate Plasma SVG theme,
+wallpaper or icons.
 
 ## Build from source
 

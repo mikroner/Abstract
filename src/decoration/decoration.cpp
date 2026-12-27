@@ -180,33 +180,25 @@ public:
         return window()->isMaximized()||window()->isMaximizedHorizontally()||
                window()->isMaximizedVertically()||window()->adjacentScreenEdges()!=Qt::Edges();
     }
-    Palette::Mode abstractMode() const {
-        const auto m=Palette::mode(window()->palette());
-        if(m!=Palette::Mode::Other)return m;
-        // A compositor may provide a header-specific rather than application
-        // palette. The exact active Abstract header/ink pair identifies it.
-        const auto bg=window()->color(ColorGroup::Active,ColorRole::TitleBar);
-        const auto ink=window()->color(ColorGroup::Active,ColorRole::Foreground);
-        for(auto candidate:{Palette::Mode::Light,Palette::Mode::Dark})
-            if(bg==Palette::header(candidate,true) && ink==Palette::text(candidate,true))return candidate;
-        return Palette::Mode::Other;
+    const Palette::Scheme *abstractScheme() const {
+        if(const auto *scheme=Palette::match(window()->palette()))return scheme;
+        // A compositor may provide a header-specific palette.
+        return Palette::matchHeader(window()->color(ColorGroup::Active,ColorRole::TitleBar),
+                                    window()->color(ColorGroup::Active,ColorRole::Foreground));
     }
     QColor titleColor() const {
-        const auto m=abstractMode();
-        if(m!=Palette::Mode::Other)return Palette::header(m,window()->isActive());
+        if(const auto *scheme=abstractScheme())return scheme->header(window()->isActive());
         const auto g=window()->isActive()?ColorGroup::Active:ColorGroup::Inactive;
         return window()->color(g,ColorRole::TitleBar);
     }
     QColor textColor() const {
-        const auto m=abstractMode();
-        if(m!=Palette::Mode::Other)return Palette::text(m,window()->isActive());
+        if(const auto *scheme=abstractScheme())return scheme->text(window()->isActive());
         return window()->color(window()->isActive()?ColorGroup::Active:ColorGroup::Inactive,ColorRole::Foreground);
     }
     const TitlebarValue &titlebarValues() const {
-        const auto mode=abstractMode();
-        const bool dark=mode==Palette::Mode::Dark ||
-            (mode==Palette::Mode::Other && titleColor().lightness()<128);
-        return parameters.titlebars[size_t(dark?ProfileMode::Dark:ProfileMode::Light)];
+        const auto *scheme=abstractScheme();
+        const auto mode=scheme?scheme->mode:(titleColor().lightness()<128?ProfileMode::Dark:ProfileMode::Light);
+        return parameters.titlebars[size_t(mode)];
     }
     int titleOpacity() const {
         const auto &title=titlebarValues();

@@ -20,14 +20,14 @@ MANIFEST = "install-manifest.json"
 DEPENDENCIES = {
     "fedora": ("dnf", "install", "gcc-c++", "cmake", "ninja-build", "extra-cmake-modules",
                "qt6-qtbase-devel", "qt6-qtdeclarative-devel", "kf6-kcoreaddons-devel",
-               "kf6-kwindowsystem-devel", "kdecoration-devel", "plasma-breeze-qt6",
+               "kf6-kwindowsystem-devel", "kf6-kconfig-devel", "kdecoration-devel", "plasma-breeze-qt6",
                "plasma-workspace", "python3"),
     "arch": ("pacman", "-S", "--needed", "base-devel", "cmake", "ninja", "extra-cmake-modules",
-             "qt6-base", "qt6-declarative", "kcoreaddons", "kwindowsystem", "kdecoration",
+             "qt6-base", "qt6-declarative", "kcoreaddons", "kwindowsystem", "kconfig", "kdecoration",
              "breeze", "plasma-workspace", "python"),
     "debian": ("apt-get", "install", "build-essential", "cmake", "ninja-build", "extra-cmake-modules",
                "qt6-base-dev", "qt6-base-dev-tools", "qt6-declarative-dev", "libkf6coreaddons-dev",
-               "libkf6windowsystem-dev", "libkdecorations3-dev", "kde-style-breeze",
+               "libkf6windowsystem-dev", "libkf6config-dev", "libkdecorations3-dev", "kde-style-breeze",
                "plasma-workspace", "python3"),
 }
 def distro():

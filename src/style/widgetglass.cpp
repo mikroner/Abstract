@@ -695,8 +695,7 @@ bool WidgetGlass::eventFilter(QObject *object, QEvent *event)
                 ? paneColor(w) : kind==DolphinSurface::Tabs ? tabStripColor(w)
                 : w->palette().color(group, QPalette::Window);
             if (kind == DolphinSurface::MenuBar || kind == DolphinSurface::ToolBar) {
-                const auto mode = Palette::mode(w->palette());
-                if (mode != Palette::Mode::Other) background = Palette::header(mode, w->isActiveWindow());
+                if (const auto *scheme = Palette::match(w->palette())) background = scheme->header(w->isActiveWindow());
             }
             QPainter p(w);
             sourceFill(&p, w->rect(), background, opacity(w));

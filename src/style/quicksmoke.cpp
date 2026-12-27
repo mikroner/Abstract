@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "quicksmoketitle.h"
 #include "quickglass.h"
+#include "palettefixture.h"
 #include "unionglasscss.h"
 #include <QApplication>
 #include <QByteArray>
@@ -258,6 +259,8 @@ checkbox.changed { indicator { background-color: var(--changed-background); } }
             return fail(71,"Automatic process-local preference not restored");
         return 0;
     }
+    const bool customLight=argument=="--scheme-light-monitor";
+    const bool customScheme=customLight || argument=="--scheme-dark";
     const bool zeroSettings=argc>1 && QByteArray(argv[1])=="--managed-settings-zero";
     const bool managedSettings=zeroSettings || (argc>1 && QByteArray(argv[1])=="--managed-settings");
     const bool managedMonitor=argc>1 && QByteArray(argv[1])=="--managed-monitor";
@@ -275,8 +278,13 @@ checkbox.changed { indicator { background-color: var(--changed-background); } }
     QTemporaryDir config;
     if(!config.isValid())return fail(1,"Temporary config unavailable");
     qputenv("XDG_CONFIG_HOME",config.path().toUtf8());
+    if(customScheme) {
+        qputenv("XDG_DATA_HOME",(config.path()+"/data").toUtf8());
+        if(!Test::installScheme(config.path(),customLight?"AbstractCustomRoseLight":"AbstractCustomWineDark",customLight))
+            return fail(92,"Custom scheme fixture");
+    }
     QApplication app(argc,argv);
-    app.setApplicationName(settingsMode?"systemsettings":tableMode?"plasma-systemmonitor":"plasma-discover");
+    app.setApplicationName(settingsMode?"systemsettings":(tableMode||customLight)?"plasma-systemmonitor":"plasma-discover");
     if(settingsMode) {
         if(managedSettings) {
             // No environment switches; exercise the normal persistent profile.
@@ -642,7 +650,7 @@ Rectangle {
     for(const auto &profile:values)
         if(quickEnabled(profile))return fail(3,"Glass must be opt-in");
     if(!diagnostic) {
-        auto &profile=values[size_t(managedMonitor?QuickApplication::SystemMonitor:QuickApplication::Discover)];
+        auto &profile=values[size_t((managedMonitor||customLight)?QuickApplication::SystemMonitor:QuickApplication::Discover)];
         profile[size_t(QuickRegion::Window)]={true,true,65};
         profile[size_t(QuickRegion::Page)]={true,true,55};
         profile[size_t(QuickRegion::Toolbar)]={true,false,80};
@@ -680,6 +688,7 @@ Rectangle {
     palette.setColor(QPalette::Active,QPalette::Base,QColor("#1c1c1c"));
     palette.setColor(QPalette::Active,QPalette::Button,QColor("#353535"));
     palette.setColor(QPalette::Active,QPalette::WindowText,QColor("#ededed"));
+    if(customScheme)palette=Test::tintedPalette(palette,customLight);
     app.setPalette(palette);
     QuickGlass glass(nullptr,[]{return true;});
     glass.start(&app);
@@ -811,6 +820,10 @@ QQC2.ApplicationWindow {
         }
         Loader { id: tableLoader;)QML");
     }
+    if(customScheme) {
+        fixture.replace("#252525",palette.color(QPalette::Active,QPalette::Window).name().toUtf8());
+        fixture.replace("#353535",palette.color(QPalette::Active,QPalette::Button).name().toUtf8());
+    }
     component.setData(fixture,QUrl::fromLocalFile(config.path()+"/Fixture.qml"));
     std::unique_ptr<QObject> object(component.create());
     if(!object){qCritical()<<component.errors();return fail(8,"QML fixture creation");}
@@ -843,7 +856,8 @@ QQC2.ApplicationWindow {
                || window->contentItem()->findChild<QQuickItem *>(QStringLiteral("_abstract_quick_backdrop")))
                 return fail(14,"Hybrid must clear only direct neutral page/window backgrounds without a native backing");
         } else if(window->color().alpha()!=0 || page->opacity()!=0. || bar->opacity()!=0.
-           || text->opacity()!=1. || card->opacity()!=1. || !field || qAbs(field->opacity()-2./3.)>0.02)
+           || text->opacity()!=1. || card->opacity()!=1. || !protectedFill || protectedFill->opacity()!=1.
+           || !field || qAbs(field->opacity()-2./3.)>0.02)
             return fail(11,"Window/background glass or foreground isolation");
         if(tableMode) {
             if(expanded) {

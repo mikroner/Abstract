@@ -18,7 +18,7 @@ void f() { setBorderRadius(KDecoration3::BorderRadius(6.0)); }
 int main() { return 0; }" ABSTRACT_HAS_BORDER_RADIUS)
 unset(CMAKE_REQUIRED_LIBRARIES)
 add_library(abstractdecoration MODULE decoration.cpp)
-target_link_libraries(abstractdecoration PRIVATE ${DECO_LIB} KF6::CoreAddons Qt6::Widgets)
+target_link_libraries(abstractdecoration PRIVATE ${DECO_LIB} KF6::CoreAddons KF6::ConfigGui Qt6::Widgets)
 if(ABSTRACT_HAS_BORDER_RADIUS)
     target_compile_definitions(abstractdecoration PRIVATE ABSTRACT_HAS_BORDER_RADIUS)
 endif()

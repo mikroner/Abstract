@@ -1,6 +1,6 @@
 Name:           abstract
 Version:        0.5.0
-Release:        19%{?dist}
+Release:        20%{?dist}
 Summary:        Abstract theme for KDE Plasma 6 (experimental)
 License:        GPL-3.0-or-later
 Source0:        Abstract-%{version}.tar.gz
@@ -16,6 +16,7 @@ BuildRequires:  cmake(Qt6DBus)
 BuildRequires:  cmake(Qt6Qml)
 BuildRequires:  qt6-qtdeclarative
 BuildRequires:  cmake(KF6CoreAddons)
+BuildRequires:  cmake(KF6Config)
 BuildRequires:  cmake(KF6WindowSystem)
 BuildRequires:  cmake(KDecoration3)
 BuildRequires:  python3
@@ -85,6 +86,10 @@ python3 tests/test-transparency.py
 %{_datadir}/plasma/look-and-feel/org.abstract.dark/
 
 %changelog
+* Sat Dec 26 2026 Abstract contributors - 0.5.0-20
+- Recognize compatible Abstract color variants and derive colors from their KDE color schemes.
+- Keep existing Dark and Light opacity profiles and protected custom backgrounds.
+
 * Fri Dec 25 2026 Abstract contributors - 0.5.0-19
 - Default both profiles to 45% opacity, with 25% Plasma panels and 65% KWin blur strength
 - Update pristine Plasma assets and preserve saved profile values

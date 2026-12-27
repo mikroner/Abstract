@@ -33,6 +33,70 @@ the chosen global strength only while an Abstract color scheme is active and
 restores the previous value on leaving Abstract if it was not manually changed.
 It does not automatically enable KWin's global blur effect.
 
+## Custom color schemes
+
+Starting with native release 0.5.0-20, additional compatible KDE color schemes
+work without a new RPM or a source-code change for every variant. They share
+the existing independent Dark and Light opacity and blur profiles.
+
+### Required naming convention
+
+The color scheme ID must follow one of these patterns:
+
+- `Abstract<Name>Dark` — uses the Dark transparency profile.
+- `Abstract<Name>Light` — uses the Light transparency profile.
+
+The optional variant name may use letters, digits, hyphens or underscores.
+The filename without `.colors`, the file's `[General] ColorScheme` value,
+and the ID selected by KDE must agree. The display name is independent and
+may contain spaces. For example, a file named `AbstractRedDark.colors`
+should contain the following entries in its existing General section:
+
+```ini
+[General]
+Name=Abstract Red Dark
+ColorScheme=AbstractRedDark
+```
+
+This is only the naming portion of a color scheme, not a complete file.
+`AbstractRedLight.colors`, `AbstractGreenDark.colors` and other names
+following the same convention also work; these examples need not be bundled.
+A name such as `RedDark.colors` or `AbstractRed.colors` does not meet the
+required convention.
+
+### Create and activate a compatible scheme
+
+1. Copy the installed `AbstractDark.colors` or `AbstractLight.colors`
+   from `/usr/share/color-schemes/` to `~/.local/share/color-schemes/`,
+   using your new filename.
+2. Update the General entries and edit the palette colors. Retain the KDE
+   Window, View, Button, Header and Selection color sets, and keep the
+   corresponding inactive color sets and WM titlebar colors consistent.
+   Abstract reads the scheme's own header and inactive colors. Missing
+   inactive colors have derived fallbacks.
+3. Select the scheme in **System Settings → Colors**. Keep Abstract as
+   Application Style and window decoration.
+4. In Abstract Settings, select the Dark or Light profile matching the
+   filename suffix, enable the desired transparency regions, and apply.
+5. Close and reopen Discover, System Monitor and other affected applications.
+   Log out and back in if needed to reload the KWin decoration or helper.
+
+If a newly created scheme is not recognized, check the selected KDE scheme ID:
+
+```bash
+kreadconfig6 --file kdeglobals --group General --key ColorScheme
+```
+
+For the example above, the expected result is `AbstractRedDark`. Check that
+the matching file exists in your local or system color-schemes directory and
+that its palette is the one actually applied. Abstract retains protections
+for custom application palettes and backgrounds; a compatible ID alone does
+not force every surface to become transparent.
+
+Color schemes alone do not install or recolor separate Plasma SVG styles,
+icons or Global Themes. The original Abstract Dark and Light schemes and
+saved transparency values remain unchanged.
+
 ## Applying Plasma and application changes
 
 Choose Abstract Dark/Light (Custom) in **Select on save** to generate and

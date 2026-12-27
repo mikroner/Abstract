@@ -76,8 +76,7 @@ QColor headerColor(const QStyleOption *o,const QWidget *w=nullptr)
 {
     const bool active=w?w->window()->isActiveWindow():bool(o->state & QStyle::State_Active);
     const QPalette palette=konsoleMenu(w)?konsoleHeaderPalette(w):o->palette;
-    const auto m=Palette::mode(palette);
-    if(m!=Palette::Mode::Other)return Palette::header(m,active);
+    if(const auto *scheme=Palette::match(palette))return scheme->header(active);
     return palette.color(active?QPalette::Active:QPalette::Inactive,QPalette::Button);
 }
 QColor scrollbarBackground(const QStyleOption *o,const QWidget *w)
@@ -282,8 +281,8 @@ void updatePlacesPalette(QWidget *w,bool inactive)
 {
     if(w->property("_abstract_places_guard").toBool())return;
     const QVariant saved=w->property("_abstract_places_original");
-    const auto m=Palette::mode(w->palette());
-    if(!inactive || m==Palette::Mode::Other) {
+    const auto *scheme=Palette::match(w->palette());
+    if(!inactive || !scheme) {
         if(!saved.isValid())return;
         w->setProperty("_abstract_places_guard",true);
         const bool explicitPalette=w->property("_abstract_places_explicit").toBool();
@@ -291,7 +290,7 @@ void updatePlacesPalette(QWidget *w,bool inactive)
         w->setProperty("_abstract_places_explicit",QVariant());
         // Restore inherited palettes by clearing the local override.
         if(!explicitPalette)w->setPalette(QPalette());
-        else if(m!=Palette::Mode::Other)w->setPalette(saved.value<QPalette>());
+        else if(scheme)w->setPalette(saved.value<QPalette>());
         w->setProperty("_abstract_places_guard",QVariant());
         w->update();
         if(auto *view=qobject_cast<QAbstractItemView *>(w))view->viewport()->update();
@@ -304,7 +303,7 @@ void updatePlacesPalette(QWidget *w,bool inactive)
     }
     const bool explicitPalette=w->property("_abstract_places_explicit").toBool();
     QPalette local=explicitPalette?w->property("_abstract_places_original").value<QPalette>():QPalette();
-    const QColor ink=Palette::text(m,false);
+    const QColor ink=scheme->text(false);
     bool changed=false;
     for(auto role:{QPalette::Text,QPalette::WindowText,QPalette::ButtonText,
                    QPalette::HighlightedText,QPalette::PlaceholderText}) {
@@ -416,6 +415,7 @@ bool Style::eventFilter(QObject *object,QEvent *event)
 void Style::polish(QPalette &p)
 {
     QProxyStyle::polish(p);
+    Palette::selected().reload();
     Palette::applyInactive(p);
 }
 int Style::pixelMetric(PixelMetric m,const QStyleOption *o,const QWidget *w) const

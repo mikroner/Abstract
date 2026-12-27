@@ -17,6 +17,15 @@ handling for Discover, System Monitor and System Settings, and a more usable
 settings editor. Release 19 sets the default opacity to 45% (panel 25%) and blur
 strength to 65% for both profiles. Some native/custom surfaces remain opaque.
 
+### 0.5.0-20 — Dec 26 2026
+
+- Recognize installed Abstract-compatible KDE color schemes by a shared naming
+  convention and their actual palette roles, including custom color variants.
+- Read header and inactive colors from the selected scheme, rather than adding
+  hardcoded RGB presets for Discover, System Monitor or native widgets.
+- Share the existing independent Dark/Light opacity and KWin blur profiles.
+- Preserve custom background protections and existing neutral assets/defaults.
+
 ### 0.5.0-19 — Dec 25 2026
 
 - Default both profiles to 45% opacity, with 25% Plasma panels and 65% KWin blur strength

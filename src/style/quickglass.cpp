@@ -514,6 +514,8 @@ void QuickGlass::start(QApplication *app)
     d->profile=readQuickValues(d->mode)[size_t(kind)];
     const bool settings=kind==QuickApplication::SystemSettings;
     const bool requestedDiagnostic=settings?(diagnostic>=5 && diagnostic<=8):(diagnostic>=1 && diagnostic<=5);
+    const auto schemeId=selectedColorScheme();
+    if(!requestedDiagnostic && !schemeId.isEmpty() && !abstractSchemeProfile(schemeId))return;
     d->managedSettings=settings && !requestedDiagnostic && quickEnabled(d->profile);
     d->settingsDiagnostic=settings && (requestedDiagnostic || d->managedSettings);
     d->unionDiagnostic=requestedDiagnostic?diagnostic:(d->managedSettings?8:0);
@@ -704,7 +706,7 @@ bool QuickGlass::eventFilter(QObject *object,QEvent *event)
         default:break;
         }
     }
-    if(event->type()==QEvent::ApplicationPaletteChange)schedule();
+    if(event->type()==QEvent::ApplicationPaletteChange) {Palette::selected().reload();schedule();}
     return false;
 }
 void QuickGlass::refreshSettings()
@@ -784,9 +786,8 @@ void QuickGlass::refreshSettings()
                 if(!d->managedSettings)return;
                 const auto rect=sceneRect(bg,scene);
                 if(rect.isEmpty())return;
-                const auto pm=Palette::mode(palette);
-                const auto ink=pm==Palette::Mode::Other?palette.color(group,QPalette::Button)
-                    :Palette::header(pm,main->isActiveWindow());
+                const auto *scheme=Palette::match(palette);
+                const auto ink=scheme?scheme->header(main->isActiveWindow()):palette.color(group,QPalette::Button);
                 layers.push_back({rect,ink,opacity(QuickRegion::Toolbar),blurEnabled(QuickRegion::Toolbar)});
             };
             const auto neutral=[&](QColor ink) {
@@ -1787,12 +1788,12 @@ void QuickGlass::refresh()
         // Only use our palettes with our style, not application-specific
         // colors. Re-read the current palette on native mode switches.
         QPalette palette=QApplication::palette();
-        const auto mode=Palette::mode(palette);
-        if(mode==Palette::Mode::Other) {
+        const auto *scheme=Palette::match(palette);
+        if(!scheme) {
             if(existing){restore(**found,compositorSupportsAlpha());d->windows.erase(found);}
             continue;
         }
-        const auto desiredMode=mode==Palette::Mode::Dark?ProfileMode::Dark:ProfileMode::Light;
+        const auto desiredMode=scheme->mode;
         if(desiredMode!=d->mode) {
             d->mode=desiredMode;
             d->profile=readQuickValues(d->mode)[size_t(d->kind)];
@@ -1801,7 +1802,7 @@ void QuickGlass::refresh()
             if(existing){restore(**found,compositorSupportsAlpha());d->windows.erase(found);}
             continue;
         }
-        Palette::applyInactive(palette);
+        Palette::applyInactive(palette,*scheme);
         const auto group=window->isActive()?QPalette::Active:QPalette::Inactive;
         // Preserve deliberately colored or already translucent rectangles.
         // Our backgrounds are neutral across both activation states.
@@ -1927,7 +1928,7 @@ void QuickGlass::refresh()
         const auto add=[&](QRect rect,QuickRegion region,bool usable) {
             if(rect.isEmpty())return;
             const auto v=d->profile[size_t(region)];
-            const QColor color=region==QuickRegion::Toolbar?Palette::header(mode,window->isActive())
+            const QColor color=region==QuickRegion::Toolbar?scheme->header(window->isActive())
                 :palette.color(group,QPalette::Window);
             layers.push_back({rect,color,usable && v.translucent()?v.opacity:100,
                               usable && v.translucent() && v.blur});
