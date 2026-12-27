@@ -35,7 +35,10 @@ From the committed source tree, on a Fedora build host with working Mock:
 ```
 
 The RPM script verifies the dependency transaction in clean release-only Mock
-roots. It publishes only verified non-debug binaries, with previous builds in
+roots. Downloaded dependencies are cached by default, but populated buildroots
+are never reused. Use `./build-rpm.sh 44 45 --clean` to bypass the download cache
+for a final uncached verification build if needed. The script publishes only
+verified non-debug binaries, with previous builds in
 `Dists/archive/`. The source script archives **only the committed Git tree**;
 it refuses dirty/untracked changes and includes a SHA-256 digest. If applied
 patches have not been committed, review and commit them first.

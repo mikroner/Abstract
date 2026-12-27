@@ -9,11 +9,13 @@ for tool in mock rpm; do
 done
 source "$root/scripts/fedora-release-rpm.sh"
 releases=()
+use_package_cache=true
 for arg in "$@"; do
     case "$arg" in
       44|45) [[ " ${releases[*]} " == *" $arg "* ]] || releases+=("$arg");;
+      --clean) use_package_cache=false ;; # Ignore the download cache for this invocation.
       --release-repos) ;; # Compatibility with older invocations; now mandatory.
-      *) echo "Usage: $0 [44] [45] [--release-repos]" >&2; exit 2;;
+      *) echo "Usage: $0 [44] [45] [--clean] [--release-repos]" >&2; exit 2;;
     esac
 done
 (("${#releases[@]}")) || releases=(44 45)
@@ -26,7 +28,7 @@ tar -C "$work" -czf "$work/sources/Abstract-$version.tar.gz" "Abstract-$version"
 shopt -s nullglob
 verified=()
 for release in "${releases[@]}"; do
-    fedora_release_build "$release" "$root/packaging/abstract.spec" "$work/sources" "$work"
+    fedora_release_build "$release" "$root/packaging/abstract.spec" "$work/sources" "$work" "$use_package_cache"
     # Exactly one non-debug binary per release, and it must be the monolithic RPM.
     matches=("$work/verified/"*.fc"$release".*.rpm)
     (("${#matches[@]}" == 1)) || {

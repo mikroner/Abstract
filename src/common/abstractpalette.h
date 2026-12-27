@@ -9,6 +9,8 @@
 #include <QFileSystemWatcher>
 #include <QDir>
 #include <algorithm>
+#include <array>
+#include <QStringList>
 #include <optional>
 
 namespace Abstract::Palette {
@@ -32,13 +34,38 @@ inline QColor shifted(QColor c,ProfileMode mode)
     const auto shift=[&](int v){return std::clamp(v+delta,0,255);};
     return QColor(shift(c.red()),shift(c.green()),shift(c.blue()));
 }
+// Read literal KDE RGB/RGBA entries through KConfigCore's QString API.
+// The QVariant/QColor conversion relies on ConfigGui's startup registration;
+// an --as-needed link can discard that library in standalone/Quick hosts.
+// Do not require GUI conversion hooks or accept malformed channel values.
+inline QColor parseColor(const QString &value,QColor fallback=QColor())
+{
+    const auto parts=value.trimmed().split(QLatin1Char(','));
+    if(parts.size()==1) {
+        const auto color=QColor::fromString(parts.constFirst().trimmed());
+        return color.isValid()?color:fallback;
+    }
+    if(parts.size()!=3 && parts.size()!=4)return fallback;
+    std::array<int,4> channels{0,0,0,255};
+    for(qsizetype i=0;i<parts.size();++i) {
+        bool ok=false;
+        const int channel=parts.at(i).trimmed().toInt(&ok,10);
+        if(!ok || channel<0 || channel>255)return fallback;
+        channels[size_t(i)]=channel;
+    }
+    return QColor(channels[0],channels[1],channels[2],channels[3]);
+}
+inline QColor readColor(const KConfigGroup &group,const char *key,QColor fallback=QColor())
+{
+    return parseColor(group.readEntry(key,QString()),fallback);
+}
 inline std::optional<Scheme> readScheme(const QString &path,ProfileMode mode)
 {
     KConfig config(path,KConfig::SimpleConfig);
     const auto read=[&](const char *name,const char *key,bool inactive=false,QColor fallback=QColor()) {
         auto group=config.group(name);
         if(inactive)group=group.group("Inactive");
-        return group.readEntry(key,fallback);
+        return readColor(group,key,fallback);
     };
     const auto window=read("Colors:Window","BackgroundNormal");
     const auto base=read("Colors:View","BackgroundNormal");
@@ -52,9 +79,9 @@ inline std::optional<Scheme> readScheme(const QString &path,ProfileMode mode)
     const auto headerText=read("Colors:Header","ForegroundNormal",false,ink);
     const auto wm=config.group("WM");
     const auto inactiveHeader=read("Colors:Header","BackgroundNormal",true,
-                                  wm.readEntry("inactiveBackground",shifted(header,mode)));
+                                  readColor(wm,"inactiveBackground",shifted(header,mode)));
     const auto inactiveText=read("Colors:Header","ForegroundNormal",true,
-                                wm.readEntry("inactiveForeground",QColor(mode==ProfileMode::Dark?"#b8b8b8":"#a0a0a0")));
+                                readColor(wm,"inactiveForeground",QColor(mode==ProfileMode::Dark?"#b8b8b8":"#a0a0a0")));
     return Scheme{mode,window,base,button,header,headerText,
         read("Colors:Window","BackgroundNormal",true,shifted(window,mode)),
         read("Colors:View","BackgroundNormal",true,shifted(base,mode)),

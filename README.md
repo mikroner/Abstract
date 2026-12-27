@@ -229,10 +229,16 @@ Log out and back in if newly added to the group, then:
 ./build-rpm.sh 44        # Fedora 44 only
 ./build-rpm.sh 45        # Fedora 45 only
 ./build-rpm.sh           # Both releases
+./build-rpm.sh 45 --clean # Fedora 45 without the download cache
 ```
 
 The script verifies RPMs in isolated release-only Mock roots and places the
 validated binary packages in `Dists/`. Do not bypass its compatibility checks.
+By default the Mock package cache retains downloaded dependencies for subsequent
+builds of the same Fedora target. Each build and verification root is still clean;
+only packages and repository metadata are cached. Missing or expired downloads
+can still require network access. Use `--clean` to bypass the package cache for
+that run; it does not delete the existing cache or disable verification.
 
 ### Create distribution files
 

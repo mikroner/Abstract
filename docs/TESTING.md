@@ -66,7 +66,8 @@ then log back into Plasma. Do not replace or remove Breeze.
 ## 0.1.4 RPM release compatibility
 - Run `python3 tests/test-rpm-policy.py` for the offline mock/rpm command-flow tests.
 - Run `./build-rpm.sh 44 45` on Fedora with Mock and rpm installed. Both builds must use
-  only the fedora release repo, disabled root/package caches and separate verification roots.
+  only the fedora release repo, a disabled root cache and separate verification roots.
+  The download cache is enabled by default; `--clean` disables it for the entire run.
 - Check verify-44/ and verify-45/ in the printed build directory for generated Requires,
   installation logs and exact installed versions. No package is published on an
   incompatible dependency or any other build/install failure.

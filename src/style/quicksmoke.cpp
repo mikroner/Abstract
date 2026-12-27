@@ -2,6 +2,7 @@
 #include "quicksmoketitle.h"
 #include "quickglass.h"
 #include "palettefixture.h"
+#include "../common/abstractpalette.h"
 #include "unionglasscss.h"
 #include <QApplication>
 #include <QByteArray>
@@ -31,9 +32,15 @@
 #include <QTemporaryDir>
 #include <QThread>
 #include <memory>
+#include <cstdio>
 
 namespace {
-int fail(int code,const char *message) {qCritical().noquote()<<"abstract-quick-smoke:"<<message;return code;}
+int fail(int code,const char *message)
+{
+    // RPM build environments can suppress Qt logging. Keep failures visible.
+    std::fprintf(stderr,"abstract-quick-smoke[%d]: %s\n",code,message);
+    return code;
+}
 QQuickItem *item(QObject *owner,const char *key)
 {
     return qobject_cast<QQuickItem *>(owner->property(key).value<QObject *>());
@@ -688,7 +695,15 @@ Rectangle {
     palette.setColor(QPalette::Active,QPalette::Base,QColor("#1c1c1c"));
     palette.setColor(QPalette::Active,QPalette::Button,QColor("#353535"));
     palette.setColor(QPalette::Active,QPalette::WindowText,QColor("#ededed"));
-    if(customScheme)palette=Test::tintedPalette(palette,customLight);
+    if(customScheme) {
+        palette=Test::tintedPalette(palette,customLight);
+        const auto *scheme=Palette::match(palette);
+        if(!scheme || scheme->mode!=(customLight?ProfileMode::Light:ProfileMode::Dark)) {
+            std::fprintf(stderr,"Selected scheme: %s; cache populated: %s\n",
+                         qPrintable(selectedColorScheme()),Palette::selected().colors?"yes":"no");
+            return fail(93,"Custom palette was not recognized before QuickGlass startup");
+        }
+    }
     app.setPalette(palette);
     QuickGlass glass(nullptr,[]{return true;});
     glass.start(&app);

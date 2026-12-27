@@ -3,6 +3,7 @@
 # Build and validate the entire binary package set before publishing any files.
 fedora_release_build() {
     local release=$1 spec=$2 sources=$3 work=$4
+    local use_package_cache=${5:-true}
     local config="fedora-${release}-x86_64"
     local srpmdir="$work/srpm-$release" rpmdir="$work/rpm-$release"
     local verifydir="$work/verify-$release"
@@ -11,8 +12,18 @@ fedora_release_build() {
     local -a srpms=() rpms=() labels=()
     # Allowlist the release repo even if the user's Mock defaults enable updates,
     # testing, COPRs or third-party repos. Do not restore an updated root or image.
+    # Cache only the downloaded packages and repository metadata, never a
+    # populated buildroot. Mock shares its download cache by the base Fedora
+    # configuration while --uniqueext keeps build and verification roots apart.
+    local cache_flag=--enable-plugin=yum_cache
+    if [[ "$use_package_cache" == false ]]; then
+        cache_flag=--disable-plugin=yum_cache
+        echo "Package download cache: disabled for Fedora $release (--clean)"
+    else
+        echo "Package download cache: enabled for Fedora $release"
+    fi
     local -a policy=(-r "$config" '--disablerepo=*' --enablerepo=fedora
-        --disable-plugin=root_cache --disable-plugin=yum_cache --no-bootstrap-image)
+        --disable-plugin=root_cache "$cache_flag" --no-bootstrap-image)
     local -a build=(mock "${policy[@]}" "--uniqueext=$unique-build")
     # Use the Fedora host package manager only to resolve/install in the isolated
     # target root; no bootstrap mount is needed for paths to local binary RPMs.

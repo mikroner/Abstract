@@ -25,6 +25,8 @@ strength to 65% for both profiles. Some native/custom surfaces remain opaque.
   hardcoded RGB presets for Discover, System Monitor or native widgets.
 - Share the existing independent Dark/Light opacity and KWin blur profiles.
 - Preserve custom background protections and existing neutral assets/defaults.
+- Decode KDE RGB/RGBA entries through ConfigCore without relying on optional
+  GUI color-conversion registration; keep all native regression tests enabled.
 
 ### 0.5.0-19 — Dec 25 2026
 

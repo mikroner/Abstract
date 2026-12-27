@@ -16,8 +16,12 @@ release=a[a.index('-r')+1].split('-')[1]
 with open(os.environ['COMMAND_LOG'], 'a') as f:
     f.write(json.dumps(a)+'\n')
 required=['--disablerepo=*','--enablerepo=fedora','--disable-plugin=root_cache',
-          '--disable-plugin=yum_cache','--no-bootstrap-image']
+          '--no-bootstrap-image']
 assert all(opt in a for opt in required), a
+expected_cache=os.environ['EXPECTED_CACHE']
+assert expected_cache in a, a
+assert sum(opt in a for opt in ('--enable-plugin=yum_cache','--disable-plugin=yum_cache'))==1, a
+assert '--enable-plugin=root_cache' not in a and '--offline' not in a, a
 assert not any('updates' in x for x in a), a
 if '--resultdir' in a:
     out=pathlib.Path(a[a.index('--resultdir')+1])
@@ -90,7 +94,9 @@ class PolicyTests(unittest.TestCase):
             log=base/'commands.jsonl'
             tmp=base/'tmp';tmp.mkdir()
             env=dict(os.environ,PATH=str(binpath)+os.pathsep+os.environ['PATH'],
-                     COMMAND_LOG=str(log),FAIL_MODE=mode,TMPDIR=str(tmp))
+                     COMMAND_LOG=str(log),FAIL_MODE=mode,TMPDIR=str(tmp),
+                     EXPECTED_CACHE=('--disable-plugin=yum_cache' if '--clean' in args
+                                     else '--enable-plugin=yum_cache'))
             res=subprocess.run(['bash','build-rpm.sh',*args],cwd=project,env=env,
                                stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
             commands=[json.loads(line) for line in log.read_text().splitlines()] if log.exists() else []
@@ -121,6 +127,20 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(len(published),6)
         self.assertEqual(len(archived),4)
         self.assertTrue(all('.fc45.' in item for item in archived))
+
+    def test_clean_skips_package_cache_everywhere(self):
+        result,cmds,published,archived=self.exercise(args=('45','--clean'))
+        self.assertEqual(result.returncode,0,result.stdout)
+        self.assertTrue(cmds)
+        self.assertTrue(all('--disable-plugin=yum_cache' in c for c in cmds))
+        self.assertTrue(all('--disable-plugin=root_cache' in c for c in cmds))
+        self.assertEqual(sum('--rebuild' in c for c in cmds),1)
+        self.assertEqual(len(published),6)
+        self.assertEqual(len(archived),4)
+        build=next(c for c in cmds if '--rebuild' in c)
+        verify=next(c for c in cmds if '--init' in c)
+        self.assertNotEqual(next(x for x in build if x.startswith('--uniqueext=')),
+                            next(x for x in verify if x.startswith('--uniqueext=')))
 
     def test_failure_does_not_publish_even_first_successful_target(self):
         for mode in ('install','query','wrong-dist','missing','extra','obsoletes','provides','contents'):
